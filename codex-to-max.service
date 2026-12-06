@@ -1,8 +1,7 @@
 [Unit]
 Description=Codex to MAX private chat gateway
 After=network-online.target x-ui.service
-Wants=network-online.target
-Requires=x-ui.service
+Wants=network-online.target x-ui.service
 
 [Service]
 Type=simple
@@ -12,6 +11,7 @@ StateDirectory=codex-to-max
 StateDirectoryMode=0700
 WorkingDirectory=/var/lib/codex-to-max
 EnvironmentFile=/etc/codex-to-max/service.env
+ExecStartPre=/usr/bin/python3 -I /opt/codex-to-max/wait_for_proxy.py
 ExecStart=/usr/bin/python3 -I /opt/codex-to-max/bridge.py --transport=${MAX_TRANSPORT}
 LoadCredential=max-token:/etc/codex-to-max/max-token
 LoadCredential=webhook-secret:/etc/codex-to-max/webhook-secret

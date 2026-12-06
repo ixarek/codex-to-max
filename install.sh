@@ -121,7 +121,7 @@ if [[ ! -x /usr/local/x-ui/x-ui ]] || ! systemctl is-active --quiet x-ui; then
   rm -f -- "$log"
 fi
 
-install -m 0644 "$source_dir/xui.py" "$source_dir/bridge.py" "$source_dir/maxctl.py" "$program/"
+install -m 0644 "$source_dir/xui.py" "$source_dir/bridge.py" "$source_dir/maxctl.py" "$source_dir/wait_for_proxy.py" "$program/"
 python3 "$program/xui.py" "$scratch/subscription"
 
 printf 'Устанавливаю официальный бинарный файл Codex CLI.\n'
