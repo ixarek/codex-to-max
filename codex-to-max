@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if (( EUID != 0 )); then
+  printf 'Для запуска от пользователя сервиса используй sudo codex-to-max.\n' >&2
+  exit 1
+fi
+
+cd /var/lib/codex-to-max
+exec runuser -u codex-max -- env \
+  HTTP_PROXY=http://127.0.0.1:17890 HTTPS_PROXY=http://127.0.0.1:17890 \
+  http_proxy=http://127.0.0.1:17890 https_proxy=http://127.0.0.1:17890 \
+  WS_PROXY=http://127.0.0.1:17890 WSS_PROXY=http://127.0.0.1:17890 \
+  NO_PROXY=localhost,127.0.0.1,::1 no_proxy=localhost,127.0.0.1,::1 \
+  /opt/codex-to-max/codex "$@"

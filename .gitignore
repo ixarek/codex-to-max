@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.env
+*.pem
+*.crt
+/auth.json
+/max-token
+/webhook-secret
+/pair-sha256
+/subscription

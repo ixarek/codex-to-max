@@ -1,0 +1,31 @@
+[Unit]
+Description=Codex to MAX private chat gateway
+After=network-online.target x-ui.service
+Wants=network-online.target
+Requires=x-ui.service
+
+[Service]
+Type=simple
+User=codex-max
+Group=codex-max
+StateDirectory=codex-to-max
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/codex-to-max
+EnvironmentFile=/etc/codex-to-max/service.env
+ExecStart=/usr/bin/python3 -I /opt/codex-to-max/bridge.py --transport=${MAX_TRANSPORT}
+LoadCredential=max-token:/etc/codex-to-max/max-token
+LoadCredential=webhook-secret:/etc/codex-to-max/webhook-secret
+LoadCredential=pair-sha256:/etc/codex-to-max/pair-sha256
+UMask=0077
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+
+[Install]
+WantedBy=multi-user.target
